@@ -8,6 +8,7 @@ from neopixel import NeoPixel
 import flicker
 import knightrider
 import spectrum
+import theme_store
 import xmas
 from web_server import WebServer
 
@@ -89,6 +90,8 @@ async def main():
         settings,
         lambda name, value: save_setting(settings, name, value),
         patterns,
+        theme_store.load_themes(),
+        wifi_settings.get("upload_password", ""),
     )
     await web_server.run()
 
