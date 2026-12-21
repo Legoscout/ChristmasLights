@@ -71,7 +71,7 @@ async def main():
     settings = load_settings()
     settings["color"] = load_color(settings)
 
-    strip = NeoPixel(Pin(2), LED_COUNT)
+    strip = NeoPixel(Pin(11), LED_COUNT)
     led_blink = Pin("LED")
     patterns = {
         "spectrum": spectrum.run,

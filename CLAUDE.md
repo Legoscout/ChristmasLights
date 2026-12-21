@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-MicroPython firmware for a Wi-Fi Raspberry Pi Pico driving a 100-LED NeoPixel strip on GPIO 2, controlled from a web page the board serves on port 80.
+MicroPython firmware for a Wi-Fi Raspberry Pi Pico driving a 100-LED NeoPixel strip on GPIO 11, controlled from a web page the board serves on port 80.
 
 ## Running
 
