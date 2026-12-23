@@ -8,6 +8,7 @@ from neopixel import NeoPixel
 import flicker
 import knightrider
 import spectrum
+import theme_store
 import xmas
 import shooting_star
 from web_server import WebServer
@@ -72,7 +73,7 @@ async def main():
     settings = load_settings()
     settings["color"] = load_color(settings)
 
-    strip = NeoPixel(Pin(2), LED_COUNT)
+    strip = NeoPixel(Pin(11), LED_COUNT)
     led_blink = Pin("LED")
     patterns = {
         "spectrum": spectrum.run,
@@ -91,6 +92,8 @@ async def main():
         settings,
         lambda name, value: save_setting(settings, name, value),
         patterns,
+        theme_store.load_themes(),
+        wifi_settings.get("upload_password", ""),
     )
     await web_server.run()
 
