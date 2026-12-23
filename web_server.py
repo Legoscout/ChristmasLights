@@ -54,7 +54,9 @@ class WebServer:
         red, green, blue = self.get_color()
         hexcolor = "#{:02x}{:02x}{:02x}".format(red, green, blue)
         theme_buttons = "".join(
-            '<form action="./{0}"><button class="button theme">{0}</button></form>'.format(name)
+            '<form action="./{0}"><button class="button theme">{1}</button></form>'.format(
+                name, escape_html(self.themes[name]["display_name"] or name)
+            )
             for name in sorted(self.themes)
         )
         error_message = ""
@@ -274,30 +276,6 @@ class WebServer:
                     }}
                 }}
 
-                .shooting_star {{
-                    background: repeating-linear-gradient(
-                        45deg,
-                        #b71c1c 0,
-                        #b71c1c 25px,
-                        #176b3a 25px,
-                        #176b3a 50px,
-                        #1c1cb7 50px,
-                        #1c1cb7 75px
-                    );
-                    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
-                }}
-
-                .shooting_star::before {{
-                    content: "💫";
-                    position: absolute;
-                    color: yellow;
-                    text-shadow:
-                        0 0 4px white,
-                        0 0 8px gold,
-                        0 0 16px gold;
-                    opacity: 0;
-                }}
-
                 .theme {{
                     background: #7b1fa2;
                 }}
@@ -307,7 +285,29 @@ class WebServer:
                     width: 100%;
                     box-sizing: border-box;
                     margin: 12px 0;
+                    padding: 14px;
                     font-size: 16px;
+                    color: white;
+                    background: #2b2b2b;
+                    border: 1px solid #555555;
+                    border-radius: 12px;
+                }}
+
+                .field::file-selector-button {{
+                    padding: 8px 12px;
+                    margin-right: 10px;
+                    color: white;
+                    background: #2196f3;
+                    border: none;
+                    border-radius: 8px;
+                    cursor: pointer;
+                }}
+
+                @media (max-width: 600px) {{
+                    #upload-title,
+                    #upload {{
+                        display: none;
+                    }}
                 }}
 
                 .error {{
@@ -378,12 +378,6 @@ class WebServer:
                 </button>
             </form>
 
-            <form action="./shooting_star">
-                <button class="button shooting_star">
-                    Shooting Star
-                </button>
-            </form>
-
             {theme_buttons}
 
             <form action="./stop">
@@ -409,7 +403,7 @@ class WebServer:
 
             </form>
 
-            <h2>Upload theme</h2>
+            <h2 id="upload-title">Upload theme</h2>
 
             <form id="upload">
                 <input class="field" type="file" id="file" accept=".py" required>
@@ -479,7 +473,7 @@ class WebServer:
         if self.pattern is not None:
             self.pattern.cancel()
         self.last_error = ""
-        run = self.patterns.get(name) or self.themes[name]
+        run = self.patterns.get(name) or self.themes[name]["run"]
         self.pattern = asyncio.create_task(self.run_pattern(name, run))
 
     async def run_pattern(self, name, run):
@@ -531,12 +525,12 @@ class WebServer:
 
         try:
             source = body.decode("utf-8")
-            run = theme_store.compile_theme(source)
+            theme = theme_store.compile_theme(source)
         except Exception as error:
             return "400 Bad Request", format_error(error)
 
         theme_store.save_theme(name, source)
-        self.themes[name] = run
+        self.themes[name] = theme
         self.select_pattern(name)
         return "200 OK", "Uploaded {}".format(name)
 

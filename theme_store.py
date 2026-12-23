@@ -12,7 +12,7 @@ def is_valid_name(name):
 
 
 def compile_theme(source):
-    """Execute theme source code and return its run function.
+    """Execute theme source code and return its run function and optional display name.
 
     exec is used rather than import so that a theme can be replaced without restarting, and so that a theme's name
     cannot clash with an existing module.
@@ -22,7 +22,12 @@ def compile_theme(source):
     run = namespace.get("run")
     if not callable(run):
         raise ValueError("Theme must define: async def run(strip, led_count, get_color)")
-    return run
+    display_name = namespace.get("display_name")
+    if display_name is not None and (
+        not isinstance(display_name, str) or not display_name.strip()
+    ):
+        raise ValueError("Theme display_name must be a non-empty string")
+    return {"run": run, "display_name": display_name}
 
 
 def save_theme(name, source):

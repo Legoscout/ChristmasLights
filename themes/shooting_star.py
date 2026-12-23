@@ -2,6 +2,8 @@ import asyncio
 import random
 
 
+display_name = "Shooting Star"
+
 async def run(strip, led_count, get_color):
     """Run the flicker pattern on the LED strip.
 

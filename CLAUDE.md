@@ -44,7 +44,7 @@ Each pattern module exposes `async def run(strip, led_count, get_color)`, which:
 
 To add a built-in pattern: create the module, register it in `patterns` in `main.py`, and add a button (a form whose action is the route) to `WebServer.webpage()`. Buttons are hardcoded, not generated from `patterns`.
 
-Uploaded themes are single files with the same `run` interface, handled by `theme_store.py`. They are stored in `/themes` on the board, kept in `WebServer.themes` separately from the built-in `patterns`, and get their buttons automatically. They are loaded with `exec` rather than `import`, so re-uploading replaces a theme without a restart.
+Uploaded themes are single files with the same `run` interface and an optional `display_name`, handled by `theme_store.py`. They are stored in `/themes` on the board, kept in `WebServer.themes` separately from the built-in `patterns`, and get their buttons automatically (using `display_name` when provided). They are loaded with `exec` rather than `import`, so re-uploading replaces a theme without a restart.
 
 A theme that never awaits hangs the whole board, so `select_pattern()` only saves an uploaded theme for resuming once it has run for 10 seconds. Preserve this: saving it immediately would make the hang survive a power cycle and need USB to fix. Errors raised by a running pattern are caught in `run_pattern()` and shown on the web page.
 

@@ -2,6 +2,8 @@ import asyncio
 import random
 
 
+display_name = "Shooting Star (New)"
+
 async def run(strip, led_count, get_color):
     """Run the shooting star pattern on the LED strip.
 

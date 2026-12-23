@@ -50,6 +50,8 @@ A theme is a single `.py` file that defines `run`:
 ```python
 import asyncio
 
+display_name = "My Theme"
+
 
 async def run(strip, led_count, get_color):
     try:
@@ -63,6 +65,7 @@ async def run(strip, led_count, get_color):
         strip.write()
 ```
 
+- `display_name` is optional. When provided, it is shown on the theme's button; otherwise the filename is used.
 - Pixels are set as `(green, red, blue)`, while `get_color()` returns the chosen colour as `(red, green, blue)`.
 - The loop must `await` regularly. If it doesn't, the lights and web page freeze.
 - Handle `CancelledError` to turn the LEDs off when the theme is stopped.
