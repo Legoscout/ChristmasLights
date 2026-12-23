@@ -12,10 +12,10 @@ MicroPython firmware that turns a Raspberry Pi Pico W into a Wi-Fi controller fo
 ## Hardware
 
 - A Raspberry Pi Pico with Wi-Fi, running [MicroPython](https://micropython.org/download/) (used with a Pico 2 W and MicroPython 1.29)
-- A string of 100 WS2812-style (NeoPixel) LEDs, with its data line on GPIO 11
+- A string of 100 WS2812-style (NeoPixel) LEDs, with its data line on GPIO 2
 - An external power supply suited to the LEDs, with its ground connected to the Pico's ground
 
-To use a different pin or number of LEDs, change `Pin(11)` or `LED_COUNT` in `main.py`. Colours are sent for LEDs that expect red, green, blue order; if red and green are swapped on yours, swap them in the pattern files.
+To use a different pin or number of LEDs, change `Pin(2)` or `LED_COUNT` in `main.py`. Colours are sent for LEDs that expect red, green, blue order; if red and green are swapped on yours, swap them in the pattern files.
 
 ## Setup
 
