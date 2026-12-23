@@ -237,6 +237,30 @@ class WebServer:
                     }}
                 }}
 
+                .shooting_star {{
+                    background: repeating-linear-gradient(
+                        45deg,
+                        #b71c1c 0,
+                        #b71c1c 25px,
+                        #176b3a 25px,
+                        #176b3a 50px,
+                        #1c1cb7 50px,
+                        #1c1cb7 75px
+                    );
+                    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+                }}
+
+                .shooting_star::before {{
+                    content: "💫";
+                    position: absolute;
+                    color: yellow;
+                    text-shadow:
+                        0 0 4px white,
+                        0 0 8px gold,
+                        0 0 16px gold;
+                    opacity: 0;
+                }}
+
                 .stop {{
                     background: #555555;
                 }}
@@ -294,6 +318,12 @@ class WebServer:
             <form action="./flicker">
                 <button class="button flicker">
                     Flicker
+                </button>
+            </form>
+
+            <form action="./shooting_star">
+                <button class="button shooting_star">
+                    Shooting Star
                 </button>
             </form>
 

@@ -9,6 +9,7 @@ import flicker
 import knightrider
 import spectrum
 import xmas
+import shooting_star
 from web_server import WebServer
 
 
@@ -78,6 +79,7 @@ async def main():
         "xmas": xmas.run,
         "knightrider": knightrider.run,
         "flicker": flicker.run,
+        "shooting_star": shooting_star.run
     }
 
     web_server = WebServer(
