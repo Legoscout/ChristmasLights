@@ -11,13 +11,15 @@ async def run(strip, led_count, get_color):
     """
     try:
         delay = 200
-        red = (0, 255, 0)
-        green = (255, 0, 0)
-        blue = (0, 0, 255)
+        red = (0, 128, 0)
+        green = (128, 0, 0)
+        blue = (0, 0, 128)
         black = (0, 0, 0)
         white = (255, 255, 255)
-        star_countdown = 50
+        star_countdown = 0
         star_position = 0
+        star_speed = 3
+        star_length = 7
         while True:
 
             for i in range(led_count):
@@ -35,20 +37,37 @@ async def run(strip, led_count, get_color):
                 star_countdown = star_countdown - 1
 
             if star_countdown == 0:
-                strip[star_position] = white
-                star_position = star_position + 1
+                # Write the star
+                for t in range(star_length):
+                    if star_position - t >= 0:
+                        strip[star_position - t] = white
                 strip.write()
                 await asyncio.sleep_ms(delay // 2)
 
-                strip[star_position - 1] = black
+                # After a shorter pause, write the star again in the next position
+                # and resets the previous leds
+                if star_position + star_speed < led_count:
+                    # Turns "off" the LEDs where the star was
+                    for t in range(star_length):
+                        if star_position - t >= 0:
+                            strip[star_position - t] = black
+                    
+                    # Moves the star forwards
+                    star_position = star_position + star_speed
 
-                strip[star_position] = white
-                star_position = star_position + 1
-                strip.write()
-                await asyncio.sleep_ms(delay // 2)
+                    # Displays the star in the new position
+                    for t in range(star_length):
+                        if star_position - t >= 0:
+                            strip[star_position - t] = white
 
-                if star_position == led_count:
-                    star_countdown = 50
+                    # Moves the star again
+                    star_position = star_position + star_speed
+                    strip.write()
+                    await asyncio.sleep_ms(delay // 2)
+
+                # Reset the star when we get to the end
+                if star_position >= led_count:
+                    star_countdown = 15
                     star_position = 0
             else:
                 strip.write()
